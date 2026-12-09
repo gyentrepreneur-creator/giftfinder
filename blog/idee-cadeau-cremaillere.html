@@ -430,5 +430,24 @@
   </div>
   <p style="margin-top:16px;font-size:11px;opacity:.5">© 2026 Kadoizi · Tous droits réservés</p>
 </footer>
+  <!-- Suivi (9/12/2026) : visite de l'article et clics vers les produits, sans donnée personnelle -->
+  <script src="/js/config.js"></script>
+  <script src="/js/analytics.js?v=20261117c"></script>
+  <script>
+    (function () {
+      var page = 'blog:' + (location.pathname.split('/').pop() || 'index');
+      try { if (window.GFAnalytics) GFAnalytics.send('page_view', { page: page, ref: document.referrer ? new URL(document.referrer).hostname : '', mobile: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || '') }); } catch (e) {}
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null; if (!a || !window.GFAnalytics) return;
+        var h = a.getAttribute('href') || '';
+        if (/amazon\.|fnac\.|shein\./.test(h)) {
+          var carte = a.closest('.product-card'); var nom = carte && carte.querySelector('.product-name');
+          GFAnalytics.send('product_clicked', { page: page, titre: nom ? nom.textContent.trim().slice(0, 80) : '', lien: h.slice(0, 200) });
+        } else if (h.indexOf('/questionnaire') === 0) {
+          GFAnalytics.send('cta_click', { ou: page });
+        }
+      }, true);
+    })();
+  </script>
 </body>
 </html>
